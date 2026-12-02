@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinito &amp; Chamuyo · Conectamos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida y divertida, como la web de Conectamos
+   IDEA: un capítulo más de somosconectamos.com que te lleva a tu mesa
+   PICTURE: personitas estilo Abril brindando alrededor de una mesa
+   COLOUR and TYPE: crema #fcf7f0, tinta #1d2433, naranja #e07b35; Mark (fallback Outfit)
+   LAYOUT: una columna, una pregunta por pantalla, botones grandes, cards de evento como en la web */
+:root{--bg:#fcf7f0;--ink:#1d2433;--soft:#6d6158;--or:#e07b35;--muted:#f0e5d8;--card:#fff;--line:#e3d6c8;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 mark,Outfit,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
+.wrap{width:100%;max-width:500px;margin:0 auto;padding:16px 20px 36px;flex:1;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.logo{display:block;height:26px;color:var(--ink)}
+.logo svg{height:100%;width:auto;display:block}
+.back{background:none;border:0;color:var(--soft);font:inherit;font-size:15px;font-weight:500;padding:10px 4px;cursor:pointer;min-height:44px}
+.back:hover{color:var(--ink)}.back.hide{visibility:hidden}
+.dots{display:flex;gap:6px;margin:8px 0 0}
+.dots i{flex:1;height:3px;border-radius:3px;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--or)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin:24px 0 6px}
+.eyebrow::before{content:"";width:32px;height:1px;background:var(--line)}
+.title{font-weight:700;font-size:clamp(40px,11vw,56px);line-height:1;margin:0;letter-spacing:-.02em}
+.title em{font-style:normal;color:var(--or)}
+.title.small{font-size:clamp(26px,7vw,32px)}
+.scene{margin:16px auto 0;width:100%;max-width:380px;aspect-ratio:378/380;border-radius:20px;overflow:hidden;background:#8aa088;transition:max-width .3s}
+.scene.small{max-width:220px}
+.scene img{width:100%;height:100%;object-fit:cover;display:block}
+@media (prefers-reduced-motion:no-preference){
+ .step{animation:in .35s ease}
+ @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+.step{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.kicker{color:var(--or);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0}
+h2{font-size:clamp(24px,6.5vw,30px);line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 4px}
+.opts{display:grid;gap:12px}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:62px;padding:15px 20px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:19px;font-weight:600;text-align:left;cursor:pointer;text-decoration:none;transition:border-color .2s,transform .1s,box-shadow .2s}
+.btn small{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:1px}
+.btn:hover{border-color:var(--or);box-shadow:0 4px 18px rgba(224,123,53,.15)}.btn:active{transform:scale(.98)}
+.btn:focus-visible,.back:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.btn .arr{color:var(--or);font-size:22px;flex:none}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.cta:hover{background:#000}.cta:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.cta.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.ev{border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--card);display:grid;gap:10px}
+.ev .when{display:flex;gap:10px;align-items:baseline;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--or)}
+.ev .when span{color:var(--soft);letter-spacing:0;text-transform:none;font-weight:500}
+.ev h3{margin:0;font-weight:700;font-size:21px;line-height:1.15}
+.ev .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:15px}
+.ev .price{color:var(--ink);font-weight:600;white-space:nowrap}
+.tag{justify-self:start;font-size:12px;font-weight:600;color:var(--or);background:#fbe9dc;border-radius:99px;padding:3px 10px}
+.recap{font-size:14px;color:var(--soft);margin:0}
+.recap b{color:var(--ink);font-weight:600}
+.restart{align-self:center;margin-top:4px}
+footer{text-align:center;color:var(--soft);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:0 20px 24px}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="https://somosconectamos.com/inicio" aria-label="Conectamos">
+      <svg viewBox="660 575 1100 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="conectamos"><g transform="translate(0,1349) scale(0.1,-0.1)" fill="currentColor">
+<path d="M13950 7621 c-187 -57 -253 -298 -119 -432 52 -52 92 -71 165 -77 111 -9 198 37 250 130 25 46 29 64 29 128 0 85 -15 122 -73 183 -59 61 -172 92 -252 68z"/>
+<path d="M14765 7621 c-88 -24 -147 -72 -181 -146 -49 -105 -21 -233 69 -310 74 -64 196 -75 288 -27 229 119 159 460 -99 486 -26 3 -60 1 -77 -3z"/>
+<path d="M11686 7014 c-3 -9 -6 -65 -6 -125 0 -124 11 -111 -100 -113 l-55 -1 -6 -90 c-4 -49 -4 -96 -2 -102 4 -9 30 -13 83 -13 l77 0 6 -217 c6 -247 15 -294 73 -361 98 -115 300 -135 473 -47 27 13 52 29 56 34 7 12 -71 171 -84 171 -5 0 -29 -9 -55 -21 -59 -25 -135 -28 -170 -6 -57 38 -61 55 -61 257 l0 185 158 3 157 3 0 94 c0 83 -2 96 -19 105 -11 5 -83 10 -160 10 l-141 0 0 125 0 125 -109 0 c-90 0 -110 -3 -115 -16z"/>
+<path d="M13970 6874 c-211 -37 -365 -172 -423 -371 -12 -39 -16 -112 -17 -310 -1 -142 -1 -264 -1 -271 1 -10 31 -12 134 -10 l132 3 5 270 c6 302 6 302 79 368 55 50 105 69 176 70 98 1 187 -57 227 -148 9 -21 14 -108 18 -295 l5 -265 133 -3 132 -3 0 235 c0 132 5 257 11 286 24 111 132 194 252 193 75 -1 129 -25 177 -79 62 -71 64 -83 68 -371 l4 -263 114 0 114 0 0 263 c0 294 -6 338 -65 442 -18 33 -60 85 -92 116 -106 101 -206 143 -343 143 -139 0 -245 -41 -343 -131 l-48 -45 -47 44 c-58 55 -121 92 -189 112 -56 16 -172 27 -213 20z"/>
+<path d="M6974 6785 c-34 -7 -85 -25 -115 -40 -256 -130 -309 -516 -100 -725 170 -170 477 -174 637 -9 l39 41 -35 30 c-87 75 -118 98 -128 98 -6 0 -31 -13 -54 -30 -115 -80 -268 -45 -324 73 -34 74 -34 174 1 244 60 120 203 150 325 68 l50 -34 75 60 c41 33 77 65 81 71 3 5 -8 24 -25 42 -100 103 -266 146 -427 111z"/>
+<path d="M7905 6793 c-158 -21 -290 -117 -358 -261 -30 -64 -32 -73 -32 -187 0 -114 2 -123 32 -188 38 -80 122 -173 191 -210 96 -52 223 -70 342 -47 159 30 296 156 345 317 19 60 19 182 1 249 -58 219 -281 359 -521 327z m170 -232 c83 -38 126 -113 126 -216 0 -143 -88 -236 -225 -237 -137 -1 -230 95 -230 237 0 104 48 182 134 219 49 21 146 20 195 -3z"/>
+<path d="M9003 6790 c-54 -11 -112 -42 -142 -74 -33 -35 -41 -33 -41 13 0 46 -4 48 -132 43 l-88 -3 0 -430 0 -430 113 3 112 3 5 275 c5 252 7 278 25 309 44 75 175 106 245 59 75 -52 74 -48 80 -361 l5 -282 110 0 110 0 0 325 0 325 -28 57 c-32 66 -80 112 -152 144 -57 26 -159 37 -222 24z"/>
+<path d="M9930 6787 c-164 -38 -287 -166 -320 -335 -17 -85 -8 -222 19 -292 80 -202 282 -302 528 -260 71 11 184 60 232 98 l25 20 -64 71 c-34 39 -66 71 -70 71 -3 0 -33 -14 -65 -32 -45 -24 -74 -32 -130 -36 -113 -7 -184 27 -225 109 -38 73 -55 69 286 69 l307 0 -5 103 c-6 116 -26 180 -84 264 -39 57 -115 114 -182 138 -62 21 -186 27 -252 12z m187 -208 c44 -21 90 -82 95 -127 3 -23 2 -23 -179 -29 -209 -6 -210 -5 -174 70 26 54 48 75 98 93 55 19 111 17 160 -7z"/>
+<path d="M10970 6790 c-147 -27 -259 -112 -323 -249 -28 -59 -32 -78 -35 -176 -4 -120 13 -196 62 -273 141 -223 491 -272 686 -95 47 42 49 58 13 87 -15 11 -49 40 -76 64 l-48 42 -32 -24 c-58 -43 -96 -57 -156 -57 -133 -1 -214 87 -215 231 -1 62 4 84 25 125 62 121 208 152 328 70 l50 -34 73 60 c40 34 75 68 76 76 2 8 -15 31 -37 52 -95 88 -245 127 -391 101z"/>
+<path d="M12709 6790 c-75 -13 -136 -45 -198 -105 -77 -73 -117 -154 -133 -263 -30 -217 61 -406 237 -493 65 -32 76 -34 170 -34 111 1 141 10 217 68 l47 36 3 -42 3 -42 107 -3 c104 -3 107 -2 110 20 2 13 1 207 -2 432 l-5 409 -105 1 -105 1 -3 -42 c-2 -24 -6 -43 -9 -43 -3 0 -21 14 -41 31 -20 18 -54 40 -76 50 -50 21 -154 31 -217 19z m214 -224 c115 -49 165 -214 103 -340 -31 -63 -81 -102 -149 -115 -97 -18 -179 18 -235 102 -22 33 -28 54 -30 117 -6 113 37 192 123 231 48 22 142 25 188 5z"/>
+<path d="M15828 6736 c-122 -43 -201 -116 -261 -243 -30 -64 -32 -74 -32 -183 0 -112 1 -117 37 -192 86 -181 237 -266 453 -256 155 8 257 58 344 168 67 84 85 146 85 280 0 96 -3 124 -22 172 -47 118 -158 221 -279 258 -95 29 -236 27 -325 -4z m284 -218 c148 -82 150 -332 3 -415 -111 -62 -271 -20 -320 84 -70 145 -9 308 133 354 45 14 137 3 184 -23z"/>
+<path d="M16844 6749 c-60 -14 -144 -68 -176 -114 -66 -94 -60 -231 13 -310 52 -57 118 -83 263 -106 162 -26 198 -49 182 -114 -18 -72 -244 -75 -388 -5 -23 11 -48 20 -55 20 -7 0 -31 -37 -54 -81 -45 -91 -48 -84 38 -125 81 -39 199 -57 333 -52 179 8 278 55 335 160 25 44 29 64 29 123 0 156 -82 223 -319 265 -165 30 -195 47 -181 104 16 64 178 75 325 21 40 -15 77 -23 82 -18 10 10 69 148 69 161 0 12 -95 47 -180 67 -72 16 -250 18 -316 4z"/>
+</g></svg>
+    </a>
+    <button class="back hide" id="back">← Volver</button>
+  </div>
+  <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="eyebrow" id="eyebrow">Solteros · Córdoba y CABA</div>
+  <div class="title" id="title">Vinito &amp; <em>Chamuyo</em></div>
+  <div class="scene" id="scene"><img alt="Amigos brindando con vino en una barra" src="data:image/webp;base64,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"></div>
+  <main id="app" aria-live="polite"></main>
+</div>
+<footer>Conectamos · <a href="https://somosconectamos.com/inicio">ver todos los eventos</a></footer>
+
+<script>
+{
+/* ============ EVENTOS (de somosconectamos.com/inicio) ============
+   city: "cordoba" | "caba"   ori: "hetero" | "lgbt"
+   ages: rangos del quiz que ven este evento ("20-35", "30-45", "45+") */
+const ALL_AGES = ["20-35", "30-45", "45+"];
+const EVENTS = [
+  // Córdoba
+  { city: "cordoba", ori: "hetero", ages: ["20-35"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo +20 -35", date: "Vie 18/12", time: "21:00", place: "Matrimonio Bar, Gral Paz", price: "$ 38.000", tag: "Solo 20 lugares", url: "https://somosconectamos.com/evento/dd671154-ac9d-4b8f-ba63-40e100dd3f69" },
+  { city: "cordoba", ori: "hetero", ages: ["30-45"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo +30 -45 XL", date: "Jue 10/12", time: "21:00", place: "Zeta, Nueva Córdoba", price: "$ 35.000", url: "https://somosconectamos.com/evento/4d50beb3-1e5d-4f16-9ecc-6ed75d569b06" },
+  { city: "cordoba", ori: "hetero", ages: ["30-45"], type: "Cita a ciegas", title: "Citas a ciegas +30 -45", date: "Jue 17/12", time: "20:30", place: "Paraná 466, Nueva Córdoba", price: "$ 35.000", tag: "Nuevo · 50% agotado", url: "https://somosconectamos.com/evento/2fcb3cb3-9871-4537-9822-690db34260ee" },
+  { city: "cordoba", ori: "hetero", ages: ["45+"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo +40 -55", date: "Vie 11/12", time: "20:30", place: "Bros, Centro", price: "$ 40.000", tag: "Poquísimos cupos", url: "https://somosconectamos.com/evento/42d9e5d5-e726-43df-b2e2-1f4c11509d2d" },
+  { city: "cordoba", ori: "lgbt", ages: ALL_AGES, type: "Vinito & Chamuyo", title: "Vinito & Chamuyo LGBT+", date: "Vie 11/12", time: "21:00", place: "Boerr, Gral Paz", price: "$ 35.000", url: "https://somosconectamos.com/evento/763b71a7-9b27-4062-870e-9f8293ae5a2c" },
+  // CABA
+  { city: "caba", ori: "hetero", ages: ["20-35", "30-45"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo (25 a 40)", date: "Jue 17/12", time: "21:00", place: "La Vinatería, Devoto", price: "$ 35.000", url: "https://somosconectamos.com/evento/c5b86b0e-df5f-4961-a89c-f9c82885032e" },
+  { city: "caba", ori: "hetero", ages: ["30-45"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo (30 a 45)", date: "Jue 10/12", time: "21:00", place: "La Vinatería, Devoto", price: "$ 35.000", url: "https://somosconectamos.com/evento/c5316f31-c0da-4a13-a941-0cb5cf5ba7e3" },
+  { city: "caba", ori: "hetero", ages: ["45+"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo +45", date: "Vie 11/12", time: "20:00", place: "Le Moulin de la Fleur, Vicente López", price: "$ 38.000", url: "https://somosconectamos.com/evento/bf912f82-1f30-4172-89bd-369a91a76471" },
+  { city: "caba", ori: "lgbt", ages: ALL_AGES, type: "Vinito & Chamuyo", title: "Vinito & Chamuyo LGBT+", date: "Vie 11/12", time: "21:00", place: "Honduras 5702, Palermo", price: "$ 35.000", url: "https://somosconectamos.com/evento/c5c5d6ea-8613-4b83-b0b5-627521da8b6f" }
+];
+const FALLBACK = "https://somosconectamos.com/inicio";
+/* ================================================================= */
+
+/* ---------- Quiz ---------- */
+const STEPS = [
+  { key: "city", kicker: "Paso 1 de 3", title: "En qué ciudad estás?", sub: "Así te mostramos las fechas que te quedan cerca.",
+    opts: [ { v: "cordoba", l: "Córdoba" }, { v: "caba", l: "CABA", s: "Buenos Aires" } ] },
+  { key: "age", kicker: "Paso 2 de 3", title: "Qué edad tenés?", sub: "Armamos cada mesa con gente en tu misma etapa.",
+    opts: [ { v: "20-35", l: "20 a 35" }, { v: "30-45", l: "30 a 45" }, { v: "45+", l: "+45" } ] },
+  { key: "ori", kicker: "Paso 3 de 3", title: "Qué edición es para vos?", sub: "Tenemos ediciones para todes.",
+    opts: [ { v: "hetero", l: "Hetero" }, { v: "lgbt", l: "LGBTIQ+" } ] }
+];
+const LABEL = { cordoba: "Córdoba", caba: "CABA", "20-35": "20 a 35", "30-45": "30 a 45", "45+": "+45", hetero: "Hetero", lgbt: "LGBTIQ+" };
+
+const app = document.getElementById("app");
+const backBtn = document.getElementById("back");
+const titleEl = document.getElementById("title");
+const sceneEl = document.getElementById("scene");
+const eyebrow = document.getElementById("eyebrow");
+const dots = [...document.querySelectorAll("#dots i")];
+const ans = {};
+let idx = 0, timer = null;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function paint() {
+  clearTimeout(timer);
+  dots.forEach((d, i) => d.classList.toggle("on", i <= idx));
+  backBtn.classList.toggle("hide", idx === 0);
+  titleEl.classList.toggle("small", idx > 0);
+  sceneEl.classList.toggle("small", idx > 0);
+  eyebrow.textContent = idx === 0 ? "Solteros · Córdoba y CABA" : idx < 3 ? `Capítulo 0${idx}` : "Tu mesa";
+  if (idx < STEPS.length) question(STEPS[idx]); else result();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function question(s) {
+  app.innerHTML = `<section class="step">
+    ${idx === 0 ? `<p class="sub">Tres preguntas y te llevamos a tu mesa.</p>` : ""}
+    <p class="kicker">${s.kicker}</p>
+    <h2>${s.title}</h2>
+    ${idx ? `<p class="sub">${s.sub}</p>` : ""}
+    <div class="opts">${s.opts.map(o => `<button class="btn" data-v="${o.v}"><span>${o.l}${o.s ? `<small>${o.s}</small>` : ""}</span><span class="arr">→</span></button>`).join("")}</div>
+  </section>`;
+  app.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => { ans[s.key] = b.dataset.v; idx++; paint(); }));
+}
+
+function card(e) {
+  return `<article class="ev">
+    <div class="when">${esc(e.date)} <span>${esc(e.time)} hs · ${esc(e.type)}</span></div>
+    <h3>${esc(e.title)}</h3>
+    ${e.tag ? `<span class="tag">${esc(e.tag)}</span>` : ""}
+    <div class="meta"><span>${esc(e.place)}</span><span class="price">${esc(e.price)}</span></div>
+    <a class="cta" href="${esc(e.url)}" rel="noopener">Quiero mi lugar →</a>
+  </article>`;
+}
+
+function result() {
+  const list = EVENTS.filter(e => e.city === ans.city && e.ori === ans.ori && e.ages.includes(ans.age));
+  app.innerHTML = `<section class="step">
+    <p class="kicker">Listo</p>
+    <h2>${list.length ? (list.length === 1 ? "Este es tu evento" : "Estos son tus eventos") : "Se vienen fechas para vos"}</h2>
+    <p class="recap"><b>${LABEL[ans.city]}</b> · <b>${LABEL[ans.age]}</b> · <b>${LABEL[ans.ori]}</b></p>
+    ${list.length === 1 ? `<p class="sub" id="cd">Te llevamos en 3…</p>` : ""}
+    <div class="opts">${list.length ? list.map(card).join("") :
+      `<article class="ev"><h3>Muy pronto</h3><p class="sub">Estamos armando la próxima fecha. Mirá todo lo que se viene en la web.</p>
+       <a class="cta" href="${FALLBACK}" rel="noopener">Ver eventos →</a></article>`}</div>
+    <a class="cta ghost" href="${FALLBACK}" rel="noopener">Ver todos los eventos</a>
+    <button class="back restart" id="restart">Empezar de nuevo</button>
+  </section>`;
+  document.getElementById("restart").addEventListener("click", () => { idx = 0; paint(); });
+  if (list.length === 1) {
+    let n = 3; const cd = document.getElementById("cd");
+    const tick = () => { n--; if (n <= 0) { location.href = list[0].url; return; } cd.textContent = `Te llevamos en ${n}…`; timer = setTimeout(tick, 1000); };
+    timer = setTimeout(tick, 1000);
+  }
+}
+
+backBtn.addEventListener("click", () => { if (idx > 0) { idx--; paint(); } });
+paint();
+}
+</script>
+</body>
+</html>
