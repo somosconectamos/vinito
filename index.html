@@ -62,6 +62,14 @@ h2{font-size:clamp(24px,6.5vw,30px);line-height:1.1;margin:0;font-weight:700;let
 footer{text-align:center;color:var(--soft);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:0 20px 24px}
 footer a{color:var(--ink)}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','757737283594289');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=757737283594289&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <div class="wrap">
@@ -133,6 +141,10 @@ const eyebrow = document.getElementById("eyebrow");
 const dots = [...document.querySelectorAll("#dots i")];
 const ans = {};
 let idx = 0, timer = null;
+const px = (ev, data, custom) => { try { if (window.fbq) fbq(custom ? "trackCustom" : "track", ev, data); } catch (e) {} };
+const UTM = (() => { try { const p = new URLSearchParams(location.search); const o = new URLSearchParams(); for (const [k, v] of p) if (/^(utm_|fbclid)/.test(k)) o.set(k, v); return o.toString(); } catch (e) { return ""; } })();
+const withUtm = u => UTM ? u + (u.includes("?") ? "&" : "?") + UTM : u;
+const meta = () => ({ ciudad: LABEL[ans.city], edad: LABEL[ans.age], edicion: LABEL[ans.ori] });
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function paint() {
@@ -154,7 +166,7 @@ function question(s) {
     ${idx ? `<p class="sub">${s.sub}</p>` : ""}
     <div class="opts">${s.opts.map(o => `<button class="btn" data-v="${o.v}"><span>${o.l}${o.s ? `<small>${o.s}</small>` : ""}</span><span class="arr">→</span></button>`).join("")}</div>
   </section>`;
-  app.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => { ans[s.key] = b.dataset.v; idx++; paint(); }));
+  app.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => { ans[s.key] = b.dataset.v; px("QuizPaso", { paso: s.key, respuesta: b.dataset.v }, true); idx++; paint(); }));
 }
 
 function card(e) {
@@ -163,7 +175,7 @@ function card(e) {
     <h3>${esc(e.title)}</h3>
     ${e.tag ? `<span class="tag">${esc(e.tag)}</span>` : ""}
     <div class="meta"><span>${esc(e.place)}</span><span class="price">${esc(e.price)}</span></div>
-    <a class="cta" href="${esc(e.url)}" rel="noopener">Quiero mi lugar →</a>
+    <a class="cta" data-ev="${esc(e.title)}" href="${esc(withUtm(e.url))}" rel="noopener">Quiero mi lugar →</a>
   </article>`;
 }
 
@@ -181,9 +193,15 @@ function result() {
     <button class="back restart" id="restart">Empezar de nuevo</button>
   </section>`;
   document.getElementById("restart").addEventListener("click", () => { idx = 0; paint(); });
+  px("ViewContent", { content_name: "Quiz Vinito & Chamuyo", content_category: list.length ? "con_eventos" : "sin_eventos", ...meta() });
+  app.querySelectorAll("a[data-ev]").forEach(a => a.addEventListener("click", ev => {
+    ev.preventDefault(); clearTimeout(timer);
+    px("Lead", { content_name: a.dataset.ev, ...meta() });
+    setTimeout(() => { location.href = a.href; }, 350);
+  }));
   if (list.length === 1) {
     let n = 3; const cd = document.getElementById("cd");
-    const tick = () => { n--; if (n <= 0) { location.href = list[0].url; return; } cd.textContent = `Te llevamos en ${n}…`; timer = setTimeout(tick, 1000); };
+    const tick = () => { n--; if (n <= 0) { px("Lead", { content_name: list[0].title, auto: true, ...meta() }); setTimeout(() => { location.href = withUtm(list[0].url); }, 350); return; } cd.textContent = `Te llevamos en ${n}…`; timer = setTimeout(tick, 1000); };
     timer = setTimeout(tick, 1000);
   }
 }
