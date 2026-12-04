@@ -111,7 +111,7 @@ const EVENTS = [
   { city: "cordoba", ori: "hetero", ages: ["20-35"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo +20 -35", date: "Vie 18/12", time: "21:00", place: "Matrimonio Bar, Gral Paz", price: "$ 38.000", tag: "Solo 20 lugares", url: "https://somosconectamos.com/evento/dd671154-ac9d-4b8f-ba63-40e100dd3f69" },
   { city: "cordoba", ori: "hetero", ages: ["30-45"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo +30 -45 XL", date: "Jue 10/12", time: "21:00", place: "Zeta, Nueva Córdoba", price: "$ 35.000", url: "https://somosconectamos.com/evento/4d50beb3-1e5d-4f16-9ecc-6ed75d569b06" },
   { city: "cordoba", ori: "hetero", ages: ["30-45"], type: "Cita a ciegas", title: "Citas a ciegas +30 -45", date: "Jue 17/12", time: "20:30", place: "Paraná 466, Nueva Córdoba", price: "$ 35.000", tag: "Nuevo · 50% agotado", url: "https://somosconectamos.com/evento/2fcb3cb3-9871-4537-9822-690db34260ee" },
-  { city: "cordoba", ori: "hetero", ages: ["45+"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo +40 -55", date: "Vie 11/12", time: "20:30", place: "Bros, Centro", price: "$ 40.000", tag: "Poquísimos cupos", url: "https://somosconectamos.com/evento/42d9e5d5-e726-43df-b2e2-1f4c11509d2d" },
+  { city: "cordoba", ori: "hetero", ages: ["30-45", "45+"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo +40 -55", date: "Vie 11/12", time: "20:30", place: "Bros, Centro", price: "$ 45.000", tag: "Poquísimos cupos", url: "https://somosconectamos.com/evento/42d9e5d5-e726-43df-b2e2-1f4c11509d2d" },
   { city: "cordoba", ori: "lgbt", ages: ALL_AGES, type: "Vinito & Chamuyo", title: "Vinito & Chamuyo LGBT+", date: "Vie 11/12", time: "21:00", place: "Boerr, Gral Paz", price: "$ 35.000", url: "https://somosconectamos.com/evento/763b71a7-9b27-4062-870e-9f8293ae5a2c" },
   // CABA
   { city: "caba", ori: "hetero", ages: ["20-35", "30-45"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo (25 a 40)", date: "Jue 17/12", time: "21:00", place: "La Vinatería, Devoto", price: "$ 35.000", url: "https://somosconectamos.com/evento/c5b86b0e-df5f-4961-a89c-f9c82885032e" },
@@ -141,10 +141,28 @@ const eyebrow = document.getElementById("eyebrow");
 const dots = [...document.querySelectorAll("#dots i")];
 const ans = {};
 let idx = 0, timer = null;
-const px = (ev, data, custom) => { try { if (window.fbq) fbq(custom ? "trackCustom" : "track", ev, data); } catch (e) {} };
+const px = (ev, data, custom, opts) => { try { if (window.fbq) fbq(custom ? "trackCustom" : "track", ev, data, opts || {}); } catch (e) {} };
 const UTM = (() => { try { const p = new URLSearchParams(location.search); const o = new URLSearchParams(); for (const [k, v] of p) if (/^(utm_|fbclid)/.test(k)) o.set(k, v); return o.toString(); } catch (e) { return ""; } })();
 const withUtm = u => UTM ? u + (u.includes("?") ? "&" : "?") + UTM : u;
 const meta = () => ({ ciudad: LABEL[ans.city], edad: LABEL[ans.age], edicion: LABEL[ans.ori] });
+const INICIO = withUtm(FALLBACK);
+document.querySelectorAll('a[href="' + FALLBACK + '"]').forEach(a => { a.href = INICIO; });
+/* orden por fecha: "Vie 18/12" -> 1218 (enero-mayo cuentan como el año siguiente) */
+const dateKey = e => { const m = /(\d{1,2})\/(\d{1,2})/.exec(e.date) || [0, 99, 99]; const mm = +m[2]; return (mm < 6 ? mm + 12 : mm) * 100 + (+m[1]); };
+/* un solo Lead por visita (también si recargan o vuelven a empezar) */
+let leadSent = false, leaving = false;
+try { leadSent = sessionStorage.getItem("vc_lead") === "1"; } catch (e) {}
+function goToEvent(name, metodo, url) {
+  if (leaving) return;
+  leaving = true; clearTimeout(timer);
+  if (!leadSent) {
+    leadSent = true;
+    try { sessionStorage.setItem("vc_lead", "1"); } catch (e) {}
+    const eventID = "lead_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
+    px("Lead", { content_name: name, metodo, ...meta() }, false, { eventID });
+  }
+  setTimeout(() => { location.href = url; }, 350);
+}
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function paint() {
@@ -180,7 +198,7 @@ function card(e) {
 }
 
 function result() {
-  const list = EVENTS.filter(e => e.city === ans.city && e.ori === ans.ori && e.ages.includes(ans.age));
+  const list = EVENTS.filter(e => e.city === ans.city && e.ori === ans.ori && e.ages.includes(ans.age)).sort((a, b) => dateKey(a) - dateKey(b));
   app.innerHTML = `<section class="step">
     <p class="kicker">Listo</p>
     <h2>${list.length ? (list.length === 1 ? "Este es tu evento" : "Estos son tus eventos") : "Se vienen fechas para vos"}</h2>
@@ -188,20 +206,19 @@ function result() {
     ${list.length === 1 ? `<p class="sub" id="cd">Te llevamos en 3…</p>` : ""}
     <div class="opts">${list.length ? list.map(card).join("") :
       `<article class="ev"><h3>Muy pronto</h3><p class="sub">Estamos armando la próxima fecha. Mirá todo lo que se viene en la web.</p>
-       <a class="cta" href="${FALLBACK}" rel="noopener">Ver eventos →</a></article>`}</div>
-    <a class="cta ghost" href="${FALLBACK}" rel="noopener">Ver todos los eventos</a>
+       <a class="cta" href="${esc(INICIO)}" rel="noopener">Ver eventos →</a></article>`}</div>
+    <a class="cta ghost" href="${esc(INICIO)}" rel="noopener">Ver todos los eventos</a>
     <button class="back restart" id="restart">Empezar de nuevo</button>
   </section>`;
   document.getElementById("restart").addEventListener("click", () => { idx = 0; paint(); });
-  px("ViewContent", { content_name: "Quiz Vinito & Chamuyo", content_category: list.length ? "con_eventos" : "sin_eventos", ...meta() });
+  px("VistaLandingVinito", { resultado: list.length ? "con_eventos" : "sin_eventos", cantidad: list.length, ...meta() }, true);
   app.querySelectorAll("a[data-ev]").forEach(a => a.addEventListener("click", ev => {
-    ev.preventDefault(); clearTimeout(timer);
-    px("Lead", { content_name: a.dataset.ev, ...meta() });
-    setTimeout(() => { location.href = a.href; }, 350);
+    ev.preventDefault();
+    goToEvent(a.dataset.ev, "clic", a.href);
   }));
   if (list.length === 1) {
     let n = 3; const cd = document.getElementById("cd");
-    const tick = () => { n--; if (n <= 0) { px("Lead", { content_name: list[0].title, auto: true, ...meta() }); setTimeout(() => { location.href = withUtm(list[0].url); }, 350); return; } cd.textContent = `Te llevamos en ${n}…`; timer = setTimeout(tick, 1000); };
+    const tick = () => { n--; if (n <= 0) { goToEvent(list[0].title, "auto", withUtm(list[0].url)); return; } cd.textContent = `Te llevamos en ${n}…`; timer = setTimeout(tick, 1000); };
     timer = setTimeout(tick, 1000);
   }
 }
