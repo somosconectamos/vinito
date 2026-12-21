@@ -104,20 +104,21 @@ fbq('track','PageView');
 {
 /* ============ EVENTOS (de somosconectamos.com/inicio) ============
    city: "cordoba" | "caba"   ori: "hetero" | "lgbt"
-   ages: rangos del quiz que ven este evento ("20-35", "30-45", "45+") */
+   ages: rangos del quiz que ven este evento ("20-35", "30-45", "45+")
+   soon: true = fecha del calendario sin entradas publicadas; al publicarla, cambiarlo por price, time y url */
 const ALL_AGES = ["20-35", "30-45", "45+"];
 const EVENTS = [
   // Córdoba
-  { city: "cordoba", ori: "hetero", ages: ["20-35"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo +20 -35", date: "Vie 18/12", time: "21:00", place: "Matrimonio Bar, Gral Paz", price: "$ 38.000", tag: "Solo 20 lugares", url: "https://somosconectamos.com/evento/dd671154-ac9d-4b8f-ba63-40e100dd3f69" },
-  { city: "cordoba", ori: "hetero", ages: ["30-45"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo +30 -45 XL", date: "Jue 10/12", time: "21:00", place: "Zeta, Nueva Córdoba", price: "$ 35.000", url: "https://somosconectamos.com/evento/4d50beb3-1e5d-4f16-9ecc-6ed75d569b06" },
-  { city: "cordoba", ori: "hetero", ages: ["30-45"], type: "Cita a ciegas", title: "Citas a ciegas +30 -45", date: "Jue 17/12", time: "20:30", place: "Paraná 466, Nueva Córdoba", price: "$ 35.000", tag: "Nuevo · 50% agotado", url: "https://somosconectamos.com/evento/2fcb3cb3-9871-4537-9822-690db34260ee" },
-  { city: "cordoba", ori: "hetero", ages: ["30-45", "45+"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo +40 -55", date: "Vie 11/12", time: "20:30", place: "Bros, Centro", price: "$ 45.000", tag: "Poquísimos cupos", url: "https://somosconectamos.com/evento/42d9e5d5-e726-43df-b2e2-1f4c11509d2d" },
-  { city: "cordoba", ori: "lgbt", ages: ALL_AGES, type: "Vinito & Chamuyo", title: "Vinito & Chamuyo LGBT+", date: "Vie 11/12", time: "21:00", place: "Boerr, Gral Paz", price: "$ 35.000", url: "https://somosconectamos.com/evento/763b71a7-9b27-4062-870e-9f8293ae5a2c" },
+  { city: "cordoba", ori: "hetero", ages: ["20-35"], type: "Vermucitas", title: "Vermucitas +21 -35 (citas rápidas)", date: "Jue 14/1", time: "21:00", place: "Matrimonio Bar, Gral Paz", price: "$ 38.000", tag: "Nuevo", url: "https://somosconectamos.com/evento/57d76f57-ee77-4206-942a-8490e0290619" },
+  { city: "cordoba", ori: "hetero", ages: ["20-35", "30-45"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo +25", date: "Vie 15/1", time: "20:30", place: "Bros, Centro", price: "$ 38.000", tag: "Solo 18 cupos", url: "https://somosconectamos.com/evento/20283a1e-4ed5-4205-89f4-16fbd21acb6e" },
+  { city: "cordoba", ori: "hetero", ages: ["20-35", "30-45"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo +28 -40", date: "Vie 22/1", time: "21:00", place: "Pizzería Popular, Gral Paz", price: "$ 38.000", url: "https://somosconectamos.com/evento/588fa0e9-89d1-411d-aa0a-5a8024889cbc" },
+  { city: "cordoba", ori: "hetero", ages: ["30-45", "45+"], type: "Cita a ciegas", title: "Citas a ciegas +40", date: "Vie 22/1", time: "20:30", place: "Boerr, Gral Paz", price: "$ 38.000", tag: "Solo 24 cupos", url: "https://somosconectamos.com/evento/cc937a9c-dd9b-4a85-bf1d-3eaa681f90bf" },
+  { city: "cordoba", ori: "lgbt", ages: ALL_AGES, type: "Vinito & Chamuyo", title: "Vinito & Chamuyo LGBT+", date: "Sáb 23/1", time: "21:00", place: "Pizzería Popular, Nueva Córdoba", price: "$ 38.000", url: "https://somosconectamos.com/evento/c9e435fb-d85f-4cf4-a544-212d2f40b675" },
   // CABA
-  { city: "caba", ori: "hetero", ages: ["20-35", "30-45"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo (25 a 40)", date: "Jue 17/12", time: "21:00", place: "La Vinatería, Devoto", price: "$ 35.000", url: "https://somosconectamos.com/evento/c5b86b0e-df5f-4961-a89c-f9c82885032e" },
-  { city: "caba", ori: "hetero", ages: ["30-45"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo (30 a 45)", date: "Jue 10/12", time: "21:00", place: "La Vinatería, Devoto", price: "$ 35.000", url: "https://somosconectamos.com/evento/c5316f31-c0da-4a13-a941-0cb5cf5ba7e3" },
-  { city: "caba", ori: "hetero", ages: ["45+"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo +45", date: "Vie 11/12", time: "20:00", place: "Le Moulin de la Fleur, Vicente López", price: "$ 38.000", url: "https://somosconectamos.com/evento/bf912f82-1f30-4172-89bd-369a91a76471" },
-  { city: "caba", ori: "lgbt", ages: ALL_AGES, type: "Vinito & Chamuyo", title: "Vinito & Chamuyo LGBT+", date: "Vie 11/12", time: "21:00", place: "Honduras 5702, Palermo", price: "$ 35.000", url: "https://somosconectamos.com/evento/c5c5d6ea-8613-4b83-b0b5-627521da8b6f" }
+  { city: "caba", ori: "hetero", ages: ["30-45"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo (30 a 45)", date: "Jue 14/1", time: "", place: "La Vinatería, Devoto", soon: true },
+  { city: "caba", ori: "hetero", ages: ["20-35", "30-45"], type: "Vinito & Chamuyo", title: "Vinito & Chamuyo (25 a 40)", date: "Jue 21/1", time: "21:00", place: "La Vinatería, Devoto", price: "$ 38.000", url: "https://somosconectamos.com/evento/8a12e7f9-2a4b-425b-8a07-e87766775aae" },
+  { city: "caba", ori: "hetero", ages: ["30-45"], type: "Cita a ciegas", title: "Citas a ciegas +30 -40", date: "Vie 22/1", time: "20:30", place: "The Rouge, Palermo", price: "$ 35.000", tag: "Nuevo · Solo 24 cupos", url: "https://somosconectamos.com/evento/52b66ec7-4e1a-4809-84ac-600e8e38b81c" },
+  { city: "caba", ori: "lgbt", ages: ALL_AGES, type: "Vinito & Chamuyo", title: "Vinito & Chamuyo LGBT+", date: "Vie 15/1", time: "", place: "Lugar a confirmar", soon: true }
 ];
 const FALLBACK = "https://somosconectamos.com/inicio";
 /* ================================================================= */
@@ -189,21 +190,22 @@ function question(s) {
 
 function card(e) {
   return `<article class="ev">
-    <div class="when">${esc(e.date)} <span>${esc(e.time)} hs · ${esc(e.type)}</span></div>
+    <div class="when">${esc(e.date)} <span>${e.time ? esc(e.time) + " hs · " : ""}${esc(e.type)}</span></div>
     <h3>${esc(e.title)}</h3>
-    ${e.tag ? `<span class="tag">${esc(e.tag)}</span>` : ""}
-    <div class="meta"><span>${esc(e.place)}</span><span class="price">${esc(e.price)}</span></div>
-    <a class="cta" data-ev="${esc(e.title)}" href="${esc(withUtm(e.url))}" rel="noopener">Quiero mi lugar →</a>
+    ${e.soon || e.tag ? `<span class="tag">${esc(e.soon ? "Próximamente" : e.tag)}</span>` : ""}
+    <div class="meta"><span>${esc(e.place)}</span>${e.price ? `<span class="price">${esc(e.price)}</span>` : ""}</div>
+    ${e.soon ? `<p class="sub">Las entradas salen muy pronto en la web.</p>` : `<a class="cta" data-ev="${esc(e.title)}" href="${esc(withUtm(e.url))}" rel="noopener">Quiero mi lugar →</a>`}
   </article>`;
 }
 
 function result() {
   const list = EVENTS.filter(e => e.city === ans.city && e.ori === ans.ori && e.ages.includes(ans.age)).sort((a, b) => dateKey(a) - dateKey(b));
+  const auto = list.length === 1 && !list[0].soon;
   app.innerHTML = `<section class="step">
     <p class="kicker">Listo</p>
     <h2>${list.length ? (list.length === 1 ? "Este es tu evento" : "Estos son tus eventos") : "Se vienen fechas para vos"}</h2>
     <p class="recap"><b>${LABEL[ans.city]}</b> · <b>${LABEL[ans.age]}</b> · <b>${LABEL[ans.ori]}</b></p>
-    ${list.length === 1 ? `<p class="sub" id="cd">Te llevamos en 3…</p>` : ""}
+    ${auto ? `<p class="sub" id="cd">Te llevamos en 3…</p>` : ""}
     <div class="opts">${list.length ? list.map(card).join("") :
       `<article class="ev"><h3>Muy pronto</h3><p class="sub">Estamos armando la próxima fecha. Mirá todo lo que se viene en la web.</p>
        <a class="cta" href="${esc(INICIO)}" rel="noopener">Ver eventos →</a></article>`}</div>
@@ -216,7 +218,7 @@ function result() {
     ev.preventDefault();
     goToEvent(a.dataset.ev, "clic", a.href);
   }));
-  if (list.length === 1) {
+  if (auto) {
     let n = 3; const cd = document.getElementById("cd");
     const tick = () => { n--; if (n <= 0) { goToEvent(list[0].title, "auto", withUtm(list[0].url)); return; } cd.textContent = `Te llevamos en ${n}…`; timer = setTimeout(tick, 1000); };
     timer = setTimeout(tick, 1000);
